@@ -29,3 +29,20 @@ jobs:
         with:
           name: junit-test-report
           path: report.xml
+
+  calculate-coverage:
+    name: Calculate code coverage
+    runs-on: ubuntu-latest
+
+    container:
+      image: python:3.12-slim
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Calculate coverage
+        run: python -m pytest -v --cov=main --cov-report=term
