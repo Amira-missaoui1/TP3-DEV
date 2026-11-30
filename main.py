@@ -19,6 +19,15 @@ def addition(a: int, b: int):
         "result a+b=": a + b,
         "developer": "Dev1"
     }
+
+@app.get("/subtract")
+def subtract(a: int, b: int):
+    return {
+        "result a-b=": a - b,
+        "developer": "Dev1"
+    }
+
+
 def get_local_ip():
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
@@ -60,3 +69,4 @@ def remove_item(id: int):
         return {"error": "Élément introuvable"}
     del items[id]
     return {"message": f"Élément {id} supprimé"}
+
