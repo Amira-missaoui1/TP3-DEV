@@ -1,2 +1,5 @@
-fastapi[standard]
+fastapi
 uvicorn
+pytest
+httpx
+pytest-cov
